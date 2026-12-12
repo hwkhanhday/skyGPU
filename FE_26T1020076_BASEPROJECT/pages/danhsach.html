@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh sách sản phẩm — skyGPU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F172A',
+        'on-surface': '#EEF0FF',
+        'on-surface-muted': '#A3ABC4',
+        'surface-card': '#1E293B',
+        'on-surface-card': '#EEF0FF',
+        'surface-elevated': '#283044',
+        'on-surface-elevated': '#EEF0FF',
+        'logo-surface': '#F8FAFC',
+        'on-logo-surface': '#0F172A',
+        'primary': '#22D3EE',
+        'on-primary': '#001F25',
+        'primary-container': '#00363E',
+        'on-primary-container': '#A2EEFF',
+        'accent': '#8B5CF6',
+        'on-accent': '#0A0F1C',
+        'accent-container': '#3C0091',
+        'on-accent-container': '#E9DDFF',
+        'outline': '#3F465C',
+        'outline-variant': '#283044',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* ==========================================================================
+   skyGPU — Shared Stylesheet (dùng kèm Tailwind CSS & tailwind.config.js)
+   ========================================================================== */
+
+:root {
+  --skygpu-surface: #0f172a;
+  --skygpu-surface-card: #1e293b;
+  --skygpu-surface-elevated: #283044;
+  --skygpu-logo-surface: #f8fafc;
+  --skygpu-primary: #22d3ee;
+  --skygpu-on-primary: #001f25;
+  --skygpu-accent: #8b5cf6;
+  --skygpu-on-accent: #0a0f1c;
+  --skygpu-outline: #3f465c;
+  --skygpu-outline-variant: #283044;
+  --skygpu-on-surface: #eef0ff;
+  --skygpu-on-surface-muted: #a3abc4;
+}
+
+/* Material Symbols icon alignment */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Shared GPU product card hover & transitions */
+.skygpu-card {
+  background-color: var(--skygpu-surface-card);
+  border: 1px solid var(--skygpu-outline-variant);
+  border-radius: 12px;
+  transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.skygpu-card:hover {
+  border-color: var(--skygpu-primary);
+}
+
+/* Shared button transitions */
+.skygpu-btn {
+  transition: opacity 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.skygpu-btn:hover {
+  opacity: 0.92;
+}
+
+/* Active thumbnail state on product detail gallery */
+.thumb-btn.is-active {
+  border-width: 2px;
+  border-color: var(--skygpu-primary);
+}
+
+/* Toast notification */
+.skygpu-toast {
+  background-color: var(--skygpu-surface-elevated);
+  border: 1px solid var(--skygpu-primary);
+  color: var(--skygpu-on-surface);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skygpu-card,
+  .skygpu-btn {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header (Shell parity with Trang chủ skyGPU) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin">
+      <!-- Top bar: Logo (light surface), Search, Auth & Cart -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg py-gutter-md">
+        <a href="trangchu.html" aria-label="Trang chủ skyGPU" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-logo-surface text-on-logo-surface shrink-0 transition-opacity duration-state-change hover:opacity-95">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNjAwIDIwMCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KICA8cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMjQiIGZpbGw9IiMwRjE3MkEiLz4KICA8cGF0aCBkPSJNOTUgNTUgSDEyNSBMMTA4IDg5IEgxMzIgTDgyIDE0OCBMOTQgMTA4IEg3MCBaIiBmaWxsPSIjMjJEM0VFIi8+CiAgPHRleHQgeD0iMTg1IiB5PSIxMjMiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiwgTW9udHNlcnJhdCwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPnNreTx0c3BhbiBmaWxsPSIjOEI1Q0Y2Ij5HUFU8L3RzcGFuPjwvdGV4dD4KPG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRwaU0yVXhOVFkzWXkxbFltRmpMVFF3T1dFdE9XSXpPUzFsTldVMU5tWTJZMkkwWkRFQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFNK0l0Ny9XL2VXZ3Q1RTFyYlpPY0tZQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRwbU1qTmxNVGRoT1MwM01tUTVMVFJrT1RrdE9HWXhPUzB5TWpSak1qTTBZMkpsTURSc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vYXF2dU5mZSt1WVhBYUxWc012aXkyZ0FBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ01uMndzeFFzOUJWZHlHWUYrcFdiQ2cyL25BcHNqY25xU1ExMmNLWDVUTU9rWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFFUlhoRDFuMDdwTjc5aFFqYnBDZ3BrQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSVBDRThxRzJjVGhqbWV4OUdRZjFZd1lnNkdGdEJuOUEvdXo5TTBPTGk1SXdaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FIVlpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT21JelpURTFOamRqTFdWaVlXTXROREE1WVMwNVlqTTVMV1UxWlRVMlpqWmpZalJrTVM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pCaE9HSTRNbVF4TFRZeFpqTXROR0U0T1MwNE1qY3hMVEV4T0dVMU5EWXhaV1ZpTm5KamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0F5ZmJDekZDejBGVjNJWmdYNmxac0tEYitjQ215TnllcEpEWFp3cGZsTXc2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2d1aCtnTk5kcFhpYW4rbjdxSmczc0tDUFczM3pCeWZycG5MN3pFQ1R3cXptaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZzFoamxlK3pqMFVPMjFtVHRyaWFza25COEpTcUQ0bkpFaEJUWk4vMEI2NDkwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFQZHhQcDAvcTB4czRPM2lJRTVEYjh3aFA1NElOdkJQOU45c2NKbWNFNktmYnRKRXpmVXRrdE1GTWZsbnFLQmI0YzlHcGF5TUVZbzUzNjNsSzFjd0dZTT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K" alt="Logo skyGPU" class="h-10 w-auto object-contain">
+        </a>
+
+        <!-- Searchbar -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center flex-1 max-w-xl rounded bg-surface-card border border-outline focus-within:border-primary transition-colors duration-state-change ease-state-change overflow-hidden" onsubmit="event.preventDefault();">
+          <input id="header-search-input" type="search" aria-label="Tìm kiếm card đồ họa" placeholder="Tìm RTX 5090, RX 8900, 16GB VRAM..." class="w-full bg-transparent border-0 px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+          <button type="submit" aria-label="Tìm kiếm" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 bg-primary text-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <!-- Auth + Cart -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="dangnhap.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded bg-surface-elevated text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span data-design-text-token="label-lg">Đăng nhập</span>
+          </a>
+          <a href="dangnhap.html?mode=register" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-10 rounded bg-accent text-on-accent font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">Đăng ký</span>
+          </a>
+          <a href="giohang.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Giỏ hàng" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Menu bar -->
+      <nav aria-label="Menu chính" class="border-t border-outline-variant py-gutter-sm">
+        <ul class="flex items-center gap-gutter-xl">
+          <li>
+            <a href="trangchu.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Trang chủ</span>
+            </a>
+          </li>
+          <li>
+            <a href="#product-catalog" class="font-label text-label-lg text-primary border-b-2 border-primary pb-gutter-xs inline-block">
+              <span data-design-text-token="label-lg">Card NVIDIA</span>
+            </a>
+          </li>
+          <li>
+            <a href="#product-catalog" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Khuyến mãi</span>
+            </a>
+          </li>
+          <li>
+            <a href="#footer-warranty" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Bảo hành</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="product-catalog" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Title + Sort Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          Danh sách Card Đồ Họa
+        </h1>
+        <p id="result-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+          Hiển thị 9 trên 27 sản phẩm chính hãng
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <label for="sort-select" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">
+          Sắp xếp theo giá:
+        </label>
+        <select id="sort-select" onchange="applyFiltersAndSort()" class="rounded bg-surface-card border border-outline px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          <option value="featured">Nổi bật nhất</option>
+          <option value="price-asc">Giá: Thấp đến Cao</option>
+          <option value="price-desc">Giá: Cao đến Thấp</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 2-Column Catalog Layout: Left Filter Sidebar + Right 3-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Sidebar: Bộ lọc -->
+      <aside aria-label="Bộ lọc sản phẩm" class="lg:col-span-3 bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bộ lọc</h2>
+          <button type="button" onclick="resetFilters()" class="font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Xóa lọc</span>
+          </button>
+        </div>
+
+        <!-- Filter: Hãng -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">Hãng sản xuất</legend>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="brand" value="NVIDIA" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>NVIDIA GeForce (6)</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="brand" value="AMD" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>AMD Radeon (2)</span>
+          </label>
+        </fieldset>
+
+        <div class="border-t border-outline-variant"></div>
+
+        <!-- Filter: VRAM -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">Dung lượng VRAM</legend>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="vram" value="8" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>8GB GDDR6</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="vram" value="12" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>12GB GDDR6X</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="vram" value="16" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>16GB GDDR6 / GDDR7</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="vram" value="24" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>24GB GDDR6 / GDDR6X</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="checkbox" name="vram" value="32" onchange="applyFiltersAndSort()" class="rounded bg-surface border-outline text-primary focus:ring-primary">
+            <span>32GB GDDR7</span>
+          </label>
+        </fieldset>
+
+        <div class="border-t border-outline-variant"></div>
+
+        <!-- Filter: Khoảng giá -->
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">Khoảng giá</legend>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="radio" name="priceRange" value="all" checked onchange="applyFiltersAndSort()" class="bg-surface border-outline text-primary focus:ring-primary">
+            <span>Tất cả mức giá</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="radio" name="priceRange" value="under15" onchange="applyFiltersAndSort()" class="bg-surface border-outline text-primary focus:ring-primary">
+            <span>Dưới 15 triệu ₫</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="radio" name="priceRange" value="15to30" onchange="applyFiltersAndSort()" class="bg-surface border-outline text-primary focus:ring-primary">
+            <span>15 – 30 triệu ₫</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="radio" name="priceRange" value="30to50" onchange="applyFiltersAndSort()" class="bg-surface border-outline text-primary focus:ring-primary">
+            <span>30 – 50 triệu ₫</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface-muted hover:text-on-surface">
+            <input type="radio" name="priceRange" value="over50" onchange="applyFiltersAndSort()" class="bg-surface border-outline text-primary focus:ring-primary">
+            <span>Trên 50 triệu ₫</span>
+          </label>
+        </fieldset>
+      </aside>
+
+      <!-- Right Content: 3-Column Product Grid + Pagination -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-xl">
+        <div id="gpu-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Product 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="32" data-price="64990000" data-order="1" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <a href="chitiet.html" class="block aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/ASUS ROG Astral RTX 5090 OC.webp" alt="ASUS ROG Astral RTX 5090 OC" class="w-full h-full object-contain p-gutter-sm">
+              </a>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">32GB GDDR7</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-md">Nổi bật</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                <a href="chitiet.html" class="hover:text-primary transition-colors">ASUS ROG Astral RTX 5090 OC</a>
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">64.990.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;ASUS ROG Astral RTX 5090 OC&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="16" data-price="36490000" data-order="2" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/MSI Gaming Trio RTX 5080.png" alt="MSI Gaming Trio RTX 5080" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">16GB GDDR7</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-md">Nổi bật</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                MSI Gaming Trio RTX 5080
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">36.490.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;MSI Gaming Trio RTX 5080&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="24" data-price="48500000" data-order="4" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/Gigabyte Aero OC RTX 4090.jpg" alt="Gigabyte Aero OC RTX 4090" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">24GB GDDR6X</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-md">Nổi bật</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                Gigabyte Aero OC RTX 4090
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">48.500.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;Gigabyte Aero OC RTX 4090&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="16" data-price="23690000" data-order="5" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/MSI Ventus 3X RTX 4070 Ti Super.jpg" alt="MSI Ventus 3X RTX 4070 Ti Super" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">16GB GDDR6X</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-elevated font-label text-label-md">Bán chạy</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                MSI Ventus 3X RTX 4070 Ti Super
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">23.690.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;MSI Ventus 3X RTX 4070 Ti Super&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="12" data-price="17890000" data-order="6" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/Gigabyte Windforce RTX 4070 Super.jpg" alt="Gigabyte Windforce RTX 4070 Super" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">12GB GDDR6X</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-elevated font-label text-label-md">Bán chạy</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                Gigabyte Windforce RTX 4070 Super
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">17.890.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;Gigabyte Windforce RTX 4070 Super&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 7 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="AMD" data-vram="16" data-price="16490000" data-order="7" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/Sapphire Nitro+ RX 9070 XT.jpg" alt="ASRock Steel Legend RX 7900 GRE" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">16GB GDDR6</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-elevated font-label text-label-md">Mới về</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card text-balance mb-gutter-md">
+                ASRock Steel Legend RX 7900 GRE
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">16.490.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;ASRock Steel Legend RX 7900 GRE&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 8 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="AMD" data-vram="16" data-price="14290000" data-order="8" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/PowerColor Hellhound RX 7800 XT.jpg" alt="PowerColor Hellhound RX 7800 XT" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">16GB GDDR6</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-elevated font-label text-label-md">Bán chạy</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card text-balance mb-gutter-md">
+                PowerColor Hellhound RX 7800 XT
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">14.290.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;PowerColor Hellhound RX 7800 XT&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 9 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-brand="NVIDIA" data-vram="8" data-price="11490000" data-order="9" class="gpu-card flex flex-col justify-between h-full bg-surface-card border border-outline-variant rounded-md p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div>
+              <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface mb-gutter-md">
+                <img src="../assets/images/ASUS Dual RTX 4060 Ti OC.jpg" alt="ASUS Dual RTX 4060 Ti OC" class="w-full h-full object-contain p-gutter-sm">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-label-md">8GB GDDR6</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-elevated font-label text-label-md">Bán chạy</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-md">
+                ASUS Dual RTX 4060 Ti OC
+              </h3>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">11.490.000 ₫</span>
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addToCart(&#39;ASUS Dual RTX 4060 Ti OC&#39;)" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-md py-gutter-sm min-h-10 rounded bg-primary text-on-primary font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Thêm vào giỏ</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Phân trang sản phẩm" class="flex items-center justify-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <button type="button" aria-label="Trang trước" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface-muted hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" aria-current="page" class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-mono text-mono-md tabular-nums">1</button>
+          <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums hover:border-primary hover:text-primary transition-colors">2</button>
+          <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums hover:border-primary hover:text-primary transition-colors">3</button>
+          <button type="button" aria-label="Trang sau" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+          </button>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer (Shell parity with Trang chủ skyGPU) -->
+  <footer id="footer-warranty" class="bg-surface-card border-t border-outline-variant mt-section">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <!-- Giới thiệu -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Giới thiệu</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            skyGPU chuyên cung cấp card đồ họa chính hãng cho game thủ, studio 3D và kỹ sư AI tại Việt Nam.
+          </p>
+          <ul class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <li>            <a href="trangchu.html" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Về skyGPU</a></li>
+            <li>            <a href="trangchu.html" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Hệ thống showroom</a></li>
+          </ul>
+        </div>
+
+        <!-- Bảo hành -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bảo hành</h3>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#footer-warranty" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Bảo hành chính hãng 36 tháng</a></li>
+            <li><a href="#footer-warranty" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Đổi mới 1-1 trong 30 ngày</a></li>
+            <li><a href="#footer-warranty" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Tra cứu bảo hành Serial</a></li>
+            <li><a href="#footer-warranty" class="font-body text-body-md text-on-surface-muted hover:text-primary transition-colors">Trung tâm tiếp nhận kỹ thuật</a></li>
+          </ul>
+        </div>
+
+        <!-- Liên hệ -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Liên hệ</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-muted">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">call</span>
+              <span class="tabular-nums">1900 6886</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">mail</span>
+              <span>hotro@skygpu.vn</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">location_on</span>
+              <span>248 Nguyễn Thị Minh Khai, Q.3, TP.HCM</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">schedule</span>
+              <span>08:30 – 21:00 (Thứ 2 – Chủ nhật)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mạng xã hội -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mạng xã hội</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Theo dõi tin tức GPU mới nhất và đánh giá hiệu năng thực tế.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#product-catalog" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">public</span>
+              <span>Facebook</span>
+            </a>
+            <a href="#product-catalog" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_circle</span>
+              <span>YouTube</span>
+            </a>
+            <a href="#product-catalog" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">forum</span>
+              <span>Discord</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant mt-gutter-xl pt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">
+          © 2026 skyGPU Việt Nam. Bảo lưu mọi quyền.
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">
+          Giá đã bao gồm VAT • Hỗ trợ trả góp 0%
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback for Add to Cart -->
+  <div id="cart-toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-40 items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-elevated border border-primary text-on-surface font-body text-body-md">
+    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+    <span id="cart-toast-text">Đã thêm vào giỏ hàng</span>
+  </div>
+
+  <script>
+    let cartCount = 0;
+    try {
+      const saved = localStorage.getItem('skygpu_cart_count');
+      if (saved) cartCount = parseInt(saved, 10) || 0;
+    } catch (e) {}
+    const initBadge = document.getElementById('cart-count-badge');
+    if (initBadge) initBadge.textContent = String(cartCount);
+
+    let toastTimer = null;
+
+    function addToCart(productName) {
+      cartCount += 1;
+      try { localStorage.setItem('skygpu_cart_count', String(cartCount)); } catch (e) {}
+      const badge = document.getElementById('cart-count-badge');
+      if (badge) badge.textContent = String(cartCount);
+      const toast = document.getElementById('cart-toast');
+      const toastText = document.getElementById('cart-toast-text');
+      if (toast && toastText) {
+        toastText.textContent = 'Đã thêm "' + productName + '" vào giỏ';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2500);
+      }
+    }
+
+    function applyFiltersAndSort() {
+      const selectedBrands = Array.from(document.querySelectorAll('input[name="brand"]:checked')).map((el) => el.value);
+      const selectedVrams = Array.from(document.querySelectorAll('input[name="vram"]:checked')).map((el) => el.value);
+      const priceRangeEl = document.querySelector('input[name="priceRange"]:checked');
+      const priceRange = priceRangeEl ? priceRangeEl.value : 'all';
+      const sortValue = document.getElementById('sort-select')?.value || 'featured';
+
+      const grid = document.getElementById('gpu-grid');
+      const cards = Array.from(document.querySelectorAll('.gpu-card'));
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const brand = card.dataset.brand;
+        const vram = card.dataset.vram;
+        const price = Number(card.dataset.price);
+
+        const matchBrand = selectedBrands.length === 0 || selectedBrands.includes(brand);
+        const matchVram = selectedVrams.length === 0 || selectedVrams.includes(vram);
+        let matchPrice = true;
+        if (priceRange === 'under15') matchPrice = price < 15000000;
+        else if (priceRange === '15to30') matchPrice = price >= 15000000 && price <= 30000000;
+        else if (priceRange === '30to50') matchPrice = price > 30000000 && price <= 50000000;
+        else if (priceRange === 'over50') matchPrice = price > 50000000;
+
+        if (matchBrand && matchVram && matchPrice) {
+          card.classList.remove('hidden');
+          visibleCount += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      cards.sort((a, b) => {
+        if (sortValue === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sortValue === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      });
+      cards.forEach((card) => grid.appendChild(card));
+
+      const countEl = document.getElementById('result-count');
+      if (countEl) {
+        countEl.textContent = 'Hiển thị ' + visibleCount + ' trên 27 sản phẩm chính hãng';
+      }
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('input[name="brand"], input[name="vram"]').forEach((el) => {
+        el.checked = false;
+      });
+      const allRadio = document.querySelector('input[name="priceRange"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      const sortEl = document.getElementById('sort-select');
+      if (sortEl) sortEl.value = 'featured';
+      applyFiltersAndSort();
+    }
+  </script>
+
+
+</body></html>
